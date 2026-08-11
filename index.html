@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asga Sagara · Profile</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #0a0a0a;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: #ffffff;
+      }
+
+      /* ===== NAVBAR ===== */
+      .navbar-custom {
+        background: #1a1a1a;
+        border-bottom: 1px solid #2a2a2a;
+        padding: 0.7rem 0;
+      }
+      .navbar-custom .navbar-brand {
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 1.1rem;
+      }
+      .navbar-custom .navbar-brand i {
+        color: #ffffff;
+        margin-right: 6px;
+      }
+      .navbar-custom .nav-link {
+        color: #aaaaaa;
+        font-weight: 500;
+        font-size: 0.9rem;
+        padding: 0.4rem 1rem;
+      }
+      .navbar-custom .nav-link:hover {
+        color: #ffffff;
+      }
+      .navbar-custom .nav-link.active {
+        color: #ffffff;
+        font-weight: 600;
+      }
+      .navbar-toggler {
+        border-color: #444;
+      }
+      .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      }
+
+      /* ===== CARD PROFILE ===== */
+      .card-profile {
+        max-width: 720px;
+        width: 100%;
+        background: #1a1a1a;
+        border-radius: 1.8rem;
+        padding: 2.8rem 2.8rem 2.2rem;
+        border: 1px solid #2a2a2a;
+        text-align: center;
+        margin: 2rem auto;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      }
+
+      /* ===== AVATAR ===== */
+      .avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 3px solid #2a2a2a;
+        margin-bottom: 1rem;
+        object-fit: cover;
+        background: #1a1a1a;
+      }
+
+      /* Judul */
+      .judul-utama {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 0.3rem;
+      }
+
+      /* Subjudul */
+      .sub-judul {
+        color: #aaaaaa;
+        font-size: 0.85rem;
+        font-weight: 400;
+        margin-bottom: 1.2rem;
+        line-height: 1.6;
+      }
+
+      /* Badge Available */
+      .badge-available {
+        background: #2a5a3a;
+        color: #8fdfb0;
+        padding: 0.3rem 1.2rem;
+        border-radius: 40px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-block;
+        margin-bottom: 0.8rem;
+        border: 1px solid #3a7a4a;
+      }
+      .badge-available i {
+        margin-right: 4px;
+      }
+
+      /* Nama */
+      .nama-utama {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 0.1rem;
+      }
+
+      /* Sekolah */
+      .sekolah {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #aaaaaa;
+        margin-bottom: 0.8rem;
+        letter-spacing: 1px;
+      }
+
+      /* Bio */
+      .bio-text {
+        color: #bbbbbb;
+        font-size: 0.9rem;
+        max-width: 500px;
+        margin: 0 auto 1.5rem;
+        line-height: 1.7;
+      }
+
+      /* Tech stack */
+      .tech-list {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1.5rem;
+        margin-bottom: 1.8rem;
+      }
+      .tech-list li {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #dddddd;
+      }
+      .tech-list li::before {
+        content: "•";
+        color: #ffffff;
+        font-weight: 700;
+        margin-right: 6px;
+      }
+
+      .btn-action {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 60px;
+        padding: 0.5rem 2rem;
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: #ffffff;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+      .btn-action i {
+        margin-right: 6px;
+      }
+      .btn-action:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 255, 255, 0.05);
+        color: #ffffff;
+      }
+
+      /* Divider */
+      .divider-custom {
+        border: 0;
+        border-top: 1px solid #2a2a2a;
+        margin: 1.2rem 0 1.2rem;
+      }
+
+      .stat-item {
+        text-align: center;
+        padding: 0.5rem 0;
+      }
+      .stat-number {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.1;
+      }
+      .stat-label {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #888888;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .navbar-bottom {
+        background: #1a1a1a;
+        border-top: 1px solid #2a2a2a;
+        border-bottom: 1px solid #2a2a2a;
+        padding: 0.5rem 0;
+        margin-bottom: 1.5rem;
+      }
+      .navbar-bottom .nav-link {
+        color: #aaaaaa;
+        font-weight: 500;
+        font-size: 0.85rem;
+        padding: 0.3rem 1.5rem;
+        text-decoration: none;
+      }
+      .navbar-bottom .nav-link:hover {
+        color: #ffffff;
+      }
+      .navbar-bottom .nav-link.active {
+        color: #ffffff;
+      }
+
+      .footer-custom {
+        background: #1a1a1a;
+        border-top: 1px solid #2a2a2a;
+        padding: 1rem 0;
+        text-align: center;
+        font-size: 0.75rem;
+        color: #888888;
+        margin-top: auto;
+      }
+      .footer-custom i {
+        color: #666;
+        margin: 0 4px;
+      }
+      .footer-custom .brand-footer {
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .activate-windows {
+        color: #666;
+        font-size: 0.7rem;
+        text-align: center;
+        padding: 0.5rem 0;
+        border-top: 1px solid #2a2a2a;
+        margin-top: 1rem;
+      }
+      .activate-windows a {
+        color: #888;
+        text-decoration: none;
+      }
+      .activate-windows a:hover {
+        color: #ffffff;
+      }
+
+      @media (max-width: 576px) {
+        .card-profile {
+          padding: 1.8rem 1.2rem;
+          margin: 1rem auto;
+        }
+        .judul-utama {
+          font-size: 1.3rem;
+        }
+        .nama-utama {
+          font-size: 1.6rem;
+        }
+        .stat-number {
+          font-size: 1.4rem;
+        }
+        .navbar-bottom .nav-link {
+          padding: 0.3rem 0.8rem;
+          font-size: 0.75rem;
+        }
+        .avatar {
+          width: 80px;
+          height: 80px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <i class="bi bi-code-square"></i> Asga Sagara
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Portfolio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Kontak</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+          <div class="card-profile">
+            <img
+              src="https://ui-avatars.com/api/?name=Asga+Sagara&size=100&background=2a5a3a&color=fff&bold=true&font-size=0.5"
+              alt="Asga Sagara"
+              class="avatar"
+            />
+            <h2 class="nama-utama mb-3">Asga Sagara</h2>
+            <div class="badge-available">
+              <i class="bi bi-briefcase-fill"></i> Available for Hire
+            </div>
+
+            <p class="sub-judul">
+              Hasil pengerjaan tantangan pembuatan kartu profil responsif<br />
+              menggunakan Grid System &amp; Utility Classes Bootstrap 5.
+            </p>
+
+            <h5 class="sekolah">SISWA SMK ICB CINTA NIAGA</h5>
+
+            <p class="bio-text">
+              Siswa XII RPL yang berfokus pada pengembangan aplikasi web skala
+              industri<br />
+              dengan Laravel, dan Bootstrap 5.
+            </p>
+
+            <ul class="tech-list">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>Bootstrap 5</li>
+              <li>JavaScript</li>
+              <li>PHP</li>
+            </ul>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3 mb-2">
+              <a href="#" class="btn-action">
+                <i class="bi bi-envelope-fill"></i> Kontak Saya
+              </a>
+              <a href="https://github.com/asgasagara-69/" class="btn-action">
+                <i class="bi bi-github"></i> GitHub
+              </a>
+            </div>
+
+            <hr class="divider-custom" />
+
+            <div class="row g-2">
+              <div class="col-4 stat-item">
+                <div class="stat-number">12</div>
+                <div class="stat-label">PROYEK</div>
+              </div>
+              <div class="col-4 stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">PRESENSI</div>
+              </div>
+              <div class="col-4 stat-item">
+                <div class="stat-number">4.9 ★</div>
+                <div class="stat-label">RATING</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer-custom">
+      <div class="container">
+        <i class="bi bi-laptop"></i>
+        built with Bootstrap 5
+        <i class="bi bi-dot"></i>
+        <span class="brand-footer">Asga Sagara</span>
+        <i class="bi bi-dot"></i>
+        XII RPL
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
